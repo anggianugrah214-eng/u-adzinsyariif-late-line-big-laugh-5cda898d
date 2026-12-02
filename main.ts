@@ -9,6 +9,12 @@ import { join } from "node:path";
 // straight-faced enough that a boss might actually hear it.
 const LINE = "Traffic was fine — my car decided to work from home today.";
 
+// The gate is 1–140 characters: refuse to write a line that would fail it.
+if (LINE.length < 1 || LINE.length > 140) {
+  console.error(`Line is ${LINE.length} characters, outside the 1–140 gate.`);
+  process.exit(1);
+}
+
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
